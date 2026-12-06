@@ -1,0 +1,11 @@
+# Versions the project was run with. scikit-learn / pandas / numpy MUST match,
+# because model.joblib was saved with them (other versions can fail to load it).
+numpy==2.0.2
+pandas==2.2.3
+scikit-learn==1.6.1
+scipy
+matplotlib
+seaborn
+joblib
+streamlit
+jupyter
