@@ -3,8 +3,13 @@ Run from the project root folder:   python tests/test_app.py
 
 It checks three things: the app starts, a valid booking gives a prediction,
 and invalid input shows a friendly error message (no crash)."""
+import sys
 from pathlib import Path
 from streamlit.testing.v1 import AppTest
+
+# "streamlit run" adds the app/ folder to Python's search path by itself, but AppTest does not,
+# so app.py could not find common.py. Add the app/ folder here (same effect as running the app).
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "app"))
 
 # Full path to the app, so the test works no matter where it is started from
 APP_FILE = str(Path(__file__).resolve().parent.parent / "app" / "app.py")
