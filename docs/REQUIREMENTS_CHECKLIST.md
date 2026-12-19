@@ -17,5 +17,6 @@ Egyptian Chinese University · Computer Science and Information Systems
 | 08 Deployment link or launch guide | `README.md` (live app + local launch) |
 | 08 Screenshots of the working app and the passing test | `docs/screenshots/`, report Section 11 |
 | Submission: source code, dataset provenance, dependency file | all folders of the project, `requirements*.txt`, notebook 1.2 |
-| Submission: written workflow | `reports/Hotel_Cancellation_Report.docx` (report) and `reports/Hotel_Cancellation_Project.html` (notebook with outputs) |
+| Submission: written workflow | `docs/HotelCancellation_Report.docx` and `.pdf` (report) and `docs/Hotel_Cancellation_Project.html` (notebook with outputs) |
 | Submission: saved model, working app, short demo | `models/model.joblib`, `app/app.py`, `docs/DEMO_SCRIPT.md`, demo video: https://drive.google.com/file/d/1o1uRW9sdipDu_Srnc5Xnb0Ogs4RCHKJj/view?usp=sharing |
+| Presentation | `docs/HotelCancellation_Presentation.pptx` |
