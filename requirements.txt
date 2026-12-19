@@ -1,0 +1,9 @@
+# App dependencies. scikit-learn / pandas MUST match, because model.joblib was saved with scikit-learn 1.6.1.
+# Works on Python 3.10 - 3.13 (on Streamlit Cloud choose Python 3.11 or 3.12 under Advanced settings).
+numpy>=2.0.2,<2.3
+pandas==2.2.3
+scikit-learn==1.6.1
+scipy
+matplotlib
+joblib
+streamlit
