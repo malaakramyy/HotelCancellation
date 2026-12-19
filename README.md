@@ -35,7 +35,8 @@ HotelCancellation/
 └── docs/
     ├── REQUIREMENTS_CHECKLIST.md          <- where each project requirement is covered
     ├── DEMO_SCRIPT.md                     <- 2-minute demo script
-    └── app_demo_screenshot.png            <- screenshot of the app
+    ├── app_demo_screenshot.png            <- screenshot of the app (live version)
+    └── screenshots/                       <- 5 screenshots: what-if example, What-if Lab, Model Insights, input validation, passing tests
 ```
 
 ## How to run locally

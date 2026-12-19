@@ -15,6 +15,7 @@ Egyptian Chinese University · Computer Science and Information Systems
 | **08** Saved full pipeline, reload check, same feature schema as the app, input validation, friendly errors, unknown categories | 8.1 to 8.3b, `app/app.py`, `tests/test_app.py` |
 | 08 Prediction + XAI in the app, score labelled "probability" only after the calibration check | `app/app.py` |
 | 08 Deployment link or launch guide | `README.md` (live app + local launch) |
+| 08 Screenshots of the working app and the passing test | `docs/screenshots/`, report Section 11 |
 | Submission: source code, dataset provenance, dependency file | all folders of the project, `requirements*.txt`, notebook 1.2 |
 | Submission: written workflow | `reports/Hotel_Cancellation_Report.docx` (report) and `reports/Hotel_Cancellation_Project.html` (notebook with outputs) |
 | Submission: saved model, working app, short demo | `models/model.joblib`, `app/app.py`, `docs/DEMO_SCRIPT.md`, demo video: https://drive.google.com/file/d/1o1uRW9sdipDu_Srnc5Xnb0Ogs4RCHKJj/view?usp=sharing |
