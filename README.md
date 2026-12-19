@@ -9,6 +9,7 @@ Machine Learning final project, idea 36 (dataset: *Hotel Booking Demand*, Antoni
 | Source code | https://github.com/malaakramyy/HotelCancellation |
 | Live app | https://hotelcancellation.streamlit.app/ |
 | Demo video | https://drive.google.com/file/d/1o1uRW9sdipDu_Srnc5Xnb0Ogs4RCHKJj/view?usp=sharing (recording script in `docs/DEMO_SCRIPT.md`) |
+| Presentation | `docs/HotelCancellation_Presentation.pptx` |
 
 ## Project structure
 ```
@@ -27,16 +28,17 @@ HotelCancellation/
 │   └── model.joblib           <- saved pipeline (preprocessing + model + app info)
 ├── outputs/
 │   └── figures/               <- 14 figures made by the notebook
-├── reports/
-│   ├── Hotel_Cancellation_Report.docx     <- the project report (Word)
-│   └── Hotel_Cancellation_Project.html    <- the notebook with all outputs
 ├── tests/
 │   └── test_app.py            <- automatic test of the app
 └── docs/
-    ├── REQUIREMENTS_CHECKLIST.md          <- where each project requirement is covered
-    ├── DEMO_SCRIPT.md                     <- 2-minute demo script
-    ├── app_demo_screenshot.png            <- screenshot of the app (live version)
-    └── screenshots/                       <- 5 screenshots: what-if example, What-if Lab, Model Insights, input validation, passing tests
+    ├── HotelCancellation_Report.docx          <- the project report (Word)
+    ├── HotelCancellation_Report.pdf           <- the project report (PDF)
+    ├── Hotel_Cancellation_Project.html        <- the notebook with all outputs
+    ├── HotelCancellation_Presentation.pptx    <- the presentation
+    ├── REQUIREMENTS_CHECKLIST.md              <- where each project requirement is covered
+    ├── DEMO_SCRIPT.md                         <- 2-minute demo script
+    ├── app_demo_screenshot.png                <- screenshot of the app (live version)
+    └── screenshots/                           <- 5 screenshots: what-if example, What-if Lab, Model Insights, input validation, passing tests
 ```
 
 ## How to run locally
