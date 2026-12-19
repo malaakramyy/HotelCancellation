@@ -1,5 +1,0 @@
-# Everything needed to re-run the notebook (includes the app dependencies).
--r requirements.txt
-seaborn
-shap
-jupyter

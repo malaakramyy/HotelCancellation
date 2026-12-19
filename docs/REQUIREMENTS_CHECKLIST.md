@@ -1,4 +1,5 @@
 # Requirements checklist: where each item is covered
+Egyptian Chinese University · Computer Science and Information Systems
 
 | Requirement | Where |
 |---|---|
@@ -11,9 +12,9 @@
 | **05** 3 different algorithms, default baselines, 5-fold CV, tuning on training data, default vs tuned, runtime and complexity | 5.1 to 5.4 |
 | **06** Accuracy, precision, recall, F1, ROC-AUC, confusion matrix, threshold trade-off, risk bands, error analysis, calibration, time-based check, bias check, test set used once | 6.1 to 6.4, 7.4 |
 | **07** SHAP global + local, permutation importance, comparison between methods, plain-language reading, domain check, bias and limits | 7.1 to 7.4 |
-| **08** Saved full pipeline, reload check, same feature schema as the app, input validation, friendly errors, unknown categories | 8.1 to 8.3b, `app.py`, `test_app.py` |
-| 08 Prediction + XAI in the app, score labelled "probability" only after the calibration check | `app.py` |
+| **08** Saved full pipeline, reload check, same feature schema as the app, input validation, friendly errors, unknown categories | 8.1 to 8.3b, `app/app.py`, `tests/test_app.py` |
+| 08 Prediction + XAI in the app, score labelled "probability" only after the calibration check | `app/app.py` |
 | 08 Deployment link or launch guide | `README.md` (live app + local launch) |
-| Submission: source code, dataset provenance, dependency file | all files in this folder, `requirements*.txt`, notebook 1.2 |
-| Submission: written workflow | `Hotel_Cancellation_Project.html` (notebook with outputs) |
-| Submission: saved model, working app, short demo | `model.joblib`, `app.py`, `DEMO_SCRIPT.md` (record the video, then add the link to `README.md`) |
+| Submission: source code, dataset provenance, dependency file | all folders of the project, `requirements*.txt`, notebook 1.2 |
+| Submission: written workflow | `reports/Hotel_Cancellation_Report.docx` (report) and `reports/Hotel_Cancellation_Project.html` (notebook with outputs) |
+| Submission: saved model, working app, short demo | `models/model.joblib`, `app/app.py`, `docs/DEMO_SCRIPT.md`, demo video: https://drive.google.com/file/d/1o1uRW9sdipDu_Srnc5Xnb0Ogs4RCHKJj/view?usp=sharing |

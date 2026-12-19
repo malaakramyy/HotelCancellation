@@ -1,4 +1,5 @@
-# common.py - shared by the notebook and app.py so both use the EXACT same feature schema
+# app/common.py - shared by the notebook (notebooks/) and the Streamlit app (app/app.py)
+# so both use the EXACT same feature schema. It holds: the column lists, add_features() and local_explain().
 import pandas as pd
 
 TARGET = "is_canceled"

@@ -10,4 +10,4 @@ Tip: Windows `Win + G` (Game Bar) or OBS; on a phone, the built-in screen record
 6. **Invalid input (15 s)** - Set Adults to 0 -> friendly error instead of a crash. Set the daily rate above 300 -> the capping warning.
 7. **Model Insights tab (20 s)** - Test metrics, default vs tuned table, permutation and SHAP importance. Close with the warning: "decision support, not for refusing guests."
 
-Then upload the video (Drive / YouTube Unlisted) and paste the link in `README.md` and in the LMS submission.
+Recorded video: https://drive.google.com/file/d/1o1uRW9sdipDu_Srnc5Xnb0Ogs4RCHKJj/view?usp=sharing

@@ -1,8 +1,19 @@
-# app.py - Streamlit app "Hotel Cancellation Radar"  (run: streamlit run app.py)
+# app/app.py - Streamlit app "Hotel Cancellation Radar"
+# Run from the project root folder:   streamlit run app/app.py
+#
+# What this file does (top to bottom):
+#   1. loads the saved model        2. draws the booking form (sidebar)
+#   3. validates the input          4. predicts + explains (3 tabs)
+from pathlib import Path                                     # builds file paths that work on any computer
 import joblib, numpy as np, pandas as pd, streamlit as st
 import matplotlib.pyplot as plt
-from common import add_features, local_explain
+from common import add_features, local_explain               # common.py sits in this same folder (app/)
 
+# Project root = the folder that contains app/, models/, data/ ... (works no matter where you start the app from)
+ROOT = Path(__file__).resolve().parent.parent
+MODEL_PATH = ROOT / "models" / "model.joblib"                # the saved pipeline created by the notebook (section 8.1)
+
+# ---------------- Page setup and styling ----------------
 st.set_page_config(page_title="Hotel Cancellation Radar", page_icon="🏨", layout="wide")
 st.markdown("""<style>
 .hero{padding:26px 32px;border-radius:18px;background:linear-gradient(120deg,#2d1b69,#6c5ce7 60%,#00b894);color:white;margin-bottom:18px}
@@ -10,16 +21,19 @@ st.markdown("""<style>
 .card{padding:16px;border-radius:14px;background:#1e1e2f;color:white;text-align:center;border:1px solid #3a3a5a}
 .card h2{margin:0;font-size:2rem}.card span{opacity:.7;font-size:.85rem}
 </style>""", unsafe_allow_html=True)
+# Title banner at the top of the page
 st.markdown('<div class="hero"><h1>🏨 Hotel Cancellation Radar</h1><p>Enter a booking → get its cancellation risk, '
             'the reasons behind it, and what to do about it.</p></div>', unsafe_allow_html=True)
 
 @st.cache_resource                                            # load the saved pipeline ONCE (not on every click)
-def load(): return joblib.load("model.joblib")
+def load(): return joblib.load(MODEL_PATH)
 try:
     B = load()
 except Exception as e:                                        # e.g. missing file or a different scikit-learn version
-    st.error("⚠️ The saved model could not be loaded. Check that model.joblib is next to app.py and that the "
+    st.error("⚠️ The saved model could not be loaded. Check that models/model.joblib exists and that the "
              "packages in requirements.txt are installed.\n\n" + str(e)); st.stop()
+# B is a dictionary saved by the notebook: model = fitted pipeline, cols = feature names the model expects,
+# cats = allowed values of each category (used to fill the dropdowns), plus metrics and importance tables
 model, cols, cats = B["model"], B["cols"], B["cats"]
 
 # ---------------- Sidebar: booking form ----------------
@@ -71,8 +85,10 @@ level, color, action = (("LOW", "#00b894", "Confirm normally. No special action 
                         ("MEDIUM", "#fdcb6e", "Send a reminder email and offer free date changes.") if p < .6 else
                         ("HIGH", "#d63031", "Ask for a deposit, call the guest, or consider controlled overbooking."))
 
+# ---------------- Results: risk level, suggested action and three tabs ----------------
 tab1, tab2, tab3 = st.tabs(["🎯 Prediction & Why", "🔮 What-if Lab", "📊 Model Insights"])
 
+# ---------------- Tab 1: the prediction and the reasons behind it ----------------
 with tab1:
     label = "Cancellation probability" if B["well_calibrated"] else "Cancellation risk score"   # calibrated or not
     c1, c2, c3 = st.columns(3)
@@ -92,6 +108,7 @@ with tab1:
                f"{abs(ex.iloc[-1]) * 100:.0f} points on its own. Effects are measured one feature at a time and can "
                "interact, so they do not add up exactly; they show model behaviour, not proven causes.")
 
+# ---------------- Tab 2: what-if lab (change one input, see how the risk moves) ----------------
 with tab2:
     st.subheader("What happens if the booking changes?")
     a, b = st.columns(2)
@@ -102,6 +119,7 @@ with tab2:
     b.bar_chart(pd.Series(model.predict_proba(dep)[:, 1], index=cats["deposit_type"], name="risk"))
     b.caption("Risk under each deposit policy (dataset quirk: 'Non Refund' bookings mostly cancelled)")
 
+# ---------------- Tab 3: model quality and global explanations ----------------
 with tab3:
     st.subheader(f"Selected model: {B['name']}")
     cols_m = st.columns(5)
